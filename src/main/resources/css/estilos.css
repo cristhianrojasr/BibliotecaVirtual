@@ -1,0 +1,469 @@
+/* ============================================================
+   estilos.css — Dark Theme Global, Sistema Bibliotecario NUSEFA
+   ─────────────────────────────────────────────────────────────
+   Paleta:
+     Fondo principal : #1a1a2e  (azul marino oscuro)
+     Fondo sidebar   : #16213e  (azul más oscuro)
+     Acento          : #0f3460  (azul eléctrico)
+     Acento hover    : #533483  (violeta)
+     Botón acción    : #3b82f6  (azul claro)
+     Texto principal : #e0e0e0
+     Texto secundario: #94a3b8
+     Error           : #e74c3c / #f87171
+     Éxito           : #2ecc71
+   ============================================================ */
+
+
+/* ── Raíz global ──────────────────────────────────────────── */
+.root {
+    -fx-background-color: #1a1a2e;
+    -fx-font-size: 13px;
+}
+
+.fondo-oscuro {
+    -fx-background-color: #1a1a2e;
+}
+
+
+/* ── Barra superior (top-bar) ────────────────────────────── */
+.top-bar {
+    -fx-background-color: #16213e;
+    -fx-pref-height: 48;
+    -fx-min-height: 48;
+    -fx-border-color: transparent transparent #0f3460 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.top-bar-title {
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.top-bar-user {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.btn-hamburger {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 18px;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+    -fx-background-radius: 4;
+}
+
+.btn-hamburger:hover {
+    -fx-background-color: #0f3460;
+}
+
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color: #16213e;
+    -fx-pref-width: 220;
+    -fx-min-width: 220;
+}
+
+.sidebar-logo-area {
+    -fx-alignment: CENTER;
+}
+
+.sidebar-brand {
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-user {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER;
+}
+
+.sidebar-separator {
+    -fx-background-color: #0f3460;
+    -fx-pref-height: 1;
+}
+
+
+/* ── Botones del menú sidebar ────────────────────────────── */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c0c8d8;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11 20 11 20;
+    -fx-pref-width: 220;
+    -fx-cursor: hand;
+    -fx-background-radius: 0;
+    -fx-border-width: 0;
+}
+
+.menu-button:hover {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: #e0e0e0;
+}
+
+.menu-button.active {
+    -fx-background-color: #533483;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+
+/* ── Área de contenido central ───────────────────────────── */
+.content-area {
+    -fx-background-color: #1a1a2e;
+}
+
+.scroll-content {
+    -fx-background: #1a1a2e;
+    -fx-background-color: #1a1a2e;
+}
+
+.scroll-content > .viewport {
+    -fx-background-color: #1a1a2e;
+}
+
+
+/* ── Panel de bienvenida (Inicio) ────────────────────────── */
+.welcome-panel {
+    -fx-background-color: #1a1a2e;
+}
+
+.welcome-title {
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.welcome-date {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+}
+
+.welcome-role {
+    -fx-text-fill: #7c3aed;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+}
+
+.section-title {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-transform: uppercase;
+}
+
+
+/* ── Tarjetas de estadísticas ────────────────────────────── */
+.stat-card {
+    -fx-background-color: #16213e;
+    -fx-background-radius: 8;
+    -fx-padding: 20 16 20 16;
+    -fx-border-color: #0f3460;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.stat-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.stat-number {
+    -fx-text-fill: #3b82f6;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+
+/* ── Placeholder de paneles en construcción ──────────────── */
+.placeholder-title {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 20px;
+    -fx-font-style: italic;
+}
+
+.placeholder-subtitle {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+}
+
+
+/* ── Tablas ──────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: #16213e;
+    -fx-border-color: #0f3460;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header {
+    -fx-background-color: #0f3460;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e0e0e0;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #1a1a2e;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #1a1a2e;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #16213e;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #533483;
+}
+
+.table-row-cell .text {
+    -fx-fill: #e0e0e0;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+
+/* ── Inputs (TextField, PasswordField, ComboBox) ─────────── */
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #16213e;
+    -fx-border-color: #0f3460;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: #e0e0e0;
+    -fx-prompt-text-fill: #475569;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 1.5;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #e0e0e0;
+    -fx-background-color: #16213e;
+}
+
+
+/* ── Botones de acción ───────────────────────────────────── */
+.button-primary {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: white;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.button-primary:hover   { -fx-background-color: #533483; }
+.button-primary:pressed { -fx-background-color: #3b0764; }
+
+.button-danger {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: white;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.button-danger:hover { -fx-background-color: #e74c3c; }
+
+
+/* ── Labels de error / éxito ─────────────────────────────── */
+.label-error   { -fx-text-fill: #e74c3c; -fx-font-size: 12px; }
+.label-success { -fx-text-fill: #2ecc71; -fx-font-size: 12px; }
+
+
+/* ── ScrollBar ───────────────────────────────────────────── */
+.scroll-bar {
+    -fx-background-color: #1a1a2e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #0f3460;
+    -fx-background-radius: 3;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #533483;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #16213e;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: #16213e;
+}
+
+
+/* ── Separator ───────────────────────────────────────────── */
+.separator .line {
+    -fx-border-color: #0f3460;
+    -fx-border-width: 1 0 0 0;
+}
+
+
+/* ========================================================= */
+/*  LOGIN — estilos del formulario de login                   */
+/* ========================================================= */
+
+.panel-login {
+    -fx-background-color: #16213e;
+    -fx-background-radius: 10;
+    -fx-max-width: 380;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0.3, 0, 6);
+}
+
+.titulo-login {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-login {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.etiqueta-campo {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.campo-texto {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: #e2e8f0;
+    -fx-prompt-text-fill: #475569;
+    -fx-border-color: #334155;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+    -fx-pref-height: 38;
+}
+
+.campo-texto:focused {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 1.5;
+}
+
+.etiqueta-error {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-min-height: 16;
+}
+
+.boton-login {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-pref-height: 40;
+}
+
+.boton-login:hover   { -fx-background-color: #2563eb; }
+.boton-login:pressed { -fx-background-color: #1d4ed8; }
+
+.boton-login:disabled {
+    -fx-background-color: #475569;
+    -fx-opacity: 0.7;
+}
+
+/* ── Fondo principal de todas las ventanas ───────────────────── */
+.fondo-oscuro {
+    -fx-background-color: #1a1a2e;
+}
+
+/* ── Panel de login ──────────────────────────────────────────── */
+.panel-login {
+    -fx-background-color: #16213e;
+    -fx-background-radius: 10;
+    -fx-max-width: 380;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0.3, 0, 6);
+}
+
+/* ── Tipografía del login ────────────────────────────────────── */
+.titulo-login {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-login {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.etiqueta-campo {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+/* ── Campos de texto ─────────────────────────────────────────── */
+.campo-texto {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: #e2e8f0;
+    -fx-prompt-text-fill: #475569;
+    -fx-border-color: #334155;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+    -fx-pref-height: 38;
+}
+
+.campo-texto:focused {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 1.5;
+}
+
+/* ── Mensaje de error ────────────────────────────────────────── */
+.etiqueta-error {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-min-height: 16;
+}
+
+/* ── Botón de login ──────────────────────────────────────────── */
+.boton-login {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-pref-height: 40;
+}
+
+.boton-login:hover {
+    -fx-background-color: #2563eb;
+}
+
+.boton-login:pressed {
+    -fx-background-color: #1d4ed8;
+}
+
+.boton-login:disabled {
+    -fx-background-color: #475569;
+    -fx-opacity: 0.7;
+}

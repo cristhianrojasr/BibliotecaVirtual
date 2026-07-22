@@ -1,0 +1,25 @@
+# ── Maven build output ──────────────────────────────────────
+target/
+*.class
+
+# ── IDE files ────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+.factorypath
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Credenciales / Secretos ───────────────────────────────────
+# NUNCA subir credenciales reales a GitHub
+# application.properties tiene la contraseña de BD en desarrollo
+# Asegúrate de usar variables de entorno en producción
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

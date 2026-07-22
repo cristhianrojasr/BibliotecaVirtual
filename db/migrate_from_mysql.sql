@@ -1,0 +1,13 @@
+-- ============================================================
+-- SCRIPT DE MIGRACIÓN: MySQL (PBiblioteca) → PostgreSQL (nuevo)
+-- Se completa en FASE 12
+-- ============================================================
+-- INSTRUCCIONES:
+-- 1. Exportar datos de MySQL: mysqldump --compatible=ansi bd_biblioteca > dump.sql
+-- 2. Ejecutar este script DESPUÉS de schema.sql
+-- 3. Las contraseñas deben ser re-hasheadas con HashMigrator.java
+--    (herramienta en src/tools/HashMigrator.java)
+-- 4. Verificar integridad referencial antes de ejecutar
+-- ============================================================
+
+-- TODO: completar en Fase 12

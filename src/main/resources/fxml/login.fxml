@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.biblioteca.view.LoginFxController"
+        stylesheets="@/css/estilos.css"
+        styleClass="fondo-oscuro"
+        prefWidth="480"
+        prefHeight="380">
+
+    <center>
+        <VBox alignment="CENTER" spacing="14" styleClass="panel-login">
+            <padding>
+                <Insets top="36" right="40" bottom="36" left="40"/>
+            </padding>
+
+            <!-- Título -->
+            <Label text="BIBLIOTECA NUSEFA" styleClass="titulo-login"/>
+            <Label text="Sistema de Gestión Bibliotecaria" styleClass="subtitulo-login"/>
+
+            <!-- Campo usuario -->
+            <VBox spacing="5">
+                <Label text="Usuario" styleClass="etiqueta-campo"/>
+                <TextField
+                        fx:id="txtUsername"
+                        promptText="Ingrese su usuario"
+                        styleClass="campo-texto"/>
+            </VBox>
+
+            <!-- Campo contraseña -->
+            <VBox spacing="5">
+                <Label text="Contraseña" styleClass="etiqueta-campo"/>
+                <PasswordField
+                        fx:id="txtPassword"
+                        promptText="Ingrese su contraseña"
+                        styleClass="campo-texto"/>
+            </VBox>
+
+            <!-- Mensaje de error -->
+            <Label fx:id="lblError" text="" styleClass="etiqueta-error" wrapText="true" maxWidth="300"/>
+
+            <!-- Botón login (defaultButton dispara Enter) -->
+            <Button
+                    fx:id="btnLogin"
+                    text="INGRESAR"
+                    onAction="#onLogin"
+                    defaultButton="true"
+                    styleClass="boton-login"
+                    maxWidth="Infinity"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

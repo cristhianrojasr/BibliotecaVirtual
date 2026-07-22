@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.biblioteca.view.PrincipalPanelFxController"
+        fitToWidth="true"
+        hbarPolicy="NEVER"
+        styleClass="scroll-content">
+
+    <content>
+        <VBox styleClass="welcome-panel" spacing="28">
+            <padding>
+                <Insets top="40" right="48" bottom="40" left="48"/>
+            </padding>
+
+            <!-- ── Encabezado de bienvenida ──────────────────────────── -->
+            <VBox spacing="6">
+                <Label fx:id="lblBienvenida" styleClass="welcome-title"/>
+                <Label fx:id="lblFecha"      styleClass="welcome-date"/>
+                <Label fx:id="lblRol"        styleClass="welcome-role"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ── Sección de estadísticas ───────────────────────────── -->
+            <Label text="Resumen del Sistema" styleClass="section-title"/>
+
+            <HBox spacing="20" alignment="CENTER_LEFT">
+
+                <!-- Tarjeta: Total Libros -->
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER" prefWidth="170" prefHeight="100">
+                    <Label text="Total Libros" styleClass="stat-label"/>
+                    <Label fx:id="lblTotalLibros" text="0" styleClass="stat-number"/>
+                </VBox>
+
+                <!-- Tarjeta: Lectores Activos -->
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER" prefWidth="170" prefHeight="100">
+                    <Label text="Lectores Activos" styleClass="stat-label"/>
+                    <Label fx:id="lblLectoresActivos" text="0" styleClass="stat-number"/>
+                </VBox>
+
+                <!-- Tarjeta: Préstamos Activos -->
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER" prefWidth="170" prefHeight="100">
+                    <Label text="Préstamos Activos" styleClass="stat-label"/>
+                    <Label fx:id="lblPrestamosActivos" text="0" styleClass="stat-number"/>
+                </VBox>
+
+                <!-- Tarjeta: Usuarios del Sistema -->
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER" prefWidth="170" prefHeight="100">
+                    <Label text="Usuarios Sistema" styleClass="stat-label"/>
+                    <Label fx:id="lblUsuariosActivos" text="0" styleClass="stat-number"/>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </content>
+
+</ScrollPane>

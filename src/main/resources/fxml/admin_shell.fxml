@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.biblioteca.view.BAdministradorView"
+        stylesheets="@/css/estilos.css">
+
+    <!-- ── Barra superior ───────────────────────────────────────────── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="0" right="20" bottom="0" left="4"/>
+            </padding>
+
+            <!-- Botón hamburger: colapsa/expande el sidebar -->
+            <Button
+                    text="☰"
+                    onAction="#onToggleSidebar"
+                    styleClass="btn-hamburger"/>
+
+            <Label
+                    text="Sistema Bibliotecario NUSEFA"
+                    styleClass="top-bar-title"/>
+
+            <!-- Espaciador flexible -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Nombre + rol del usuario activo -->
+            <Label fx:id="lblTopUser" styleClass="top-bar-user"/>
+        </HBox>
+    </top>
+
+    <!-- ── Sidebar izquierdo ─────────────────────────────────────────── -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="220">
+
+            <!-- Logo + nombre de usuario -->
+            <VBox alignment="CENTER" styleClass="sidebar-logo-area" spacing="6">
+                <padding>
+                    <Insets top="20" right="16" bottom="12" left="16"/>
+                </padding>
+                <ImageView
+                        fx:id="imgLogo"
+                        fitWidth="64"
+                        fitHeight="64"
+                        preserveRatio="true"
+                        pickOnBounds="true"/>
+                <Label text="NUSEFA" styleClass="sidebar-brand"/>
+                <Label fx:id="lblSidebarUser" styleClass="sidebar-user" wrapText="true"/>
+            </VBox>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <!-- Botones de menú — poblados programáticamente en initialize() -->
+            <VBox fx:id="menuContainer" spacing="2" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="8" right="0" bottom="8" left="0"/>
+                </padding>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ── Área de contenido central ────────────────────────────────── -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>
