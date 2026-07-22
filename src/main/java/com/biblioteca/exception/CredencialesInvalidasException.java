@@ -8,7 +8,7 @@ package com.biblioteca.exception;
  * o si fue la contraseña la que falló. Esto impide ataques de enumeración
  * de usuarios (user enumeration attacks).
  */
-public class CredencialesInvalidasException extends RuntimeException {
+public class CredencialesInvalidasException extends BibliotecaException {
 
     public CredencialesInvalidasException() {
         super("Credenciales inválidas. Verifique usuario y contraseña.");

@@ -27,7 +27,7 @@ import lombok.ToString;
  */
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)   // requerido por JPA
+@NoArgsConstructor
 @ToString(of = {"username", "tipoUsuario"})
 @Entity
 @Table(name = "usuario")

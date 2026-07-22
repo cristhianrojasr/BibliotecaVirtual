@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.biblioteca.view.EditorialFxController"
+            styleClass="content-area">
+
+    <top>
+        <Label text="Gestión de Editoriales" styleClass="section-title">
+            <BorderPane.margin><Insets bottom="16"/></BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaEditoriales" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="300"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <padding><Insets top="16"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Nombre:" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtNombre" styleClass="campo-texto" prefWidth="300"/>
+                <Button fx:id="btnGuardar" text="Guardar" styleClass="button-primary" onAction="#onGuardar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" styleClass="button-danger" onAction="#onEliminar"/>
+                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar"/>
+            </HBox>
+            <Label fx:id="lblEstado"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

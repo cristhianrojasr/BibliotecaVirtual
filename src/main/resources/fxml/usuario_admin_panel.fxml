@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.biblioteca.view.UsuarioAdminFxController"
+            styleClass="content-area">
+
+    <top>
+        <Label text="Gestión de Usuarios" styleClass="section-title">
+            <BorderPane.margin><Insets bottom="16"/></BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.62">
+            <items>
+                <TableView fx:id="tablaUsuarios" styleClass="table-view">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colUsername" text="Username" prefWidth="120"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="120"/>
+                        <TableColumn fx:id="colApellido" text="Apellido" prefWidth="120"/>
+                        <TableColumn fx:id="colRol" text="Rol" prefWidth="120"/>
+                        <TableColumn fx:id="colActivo" text="Activo" prefWidth="70"/>
+                    </columns>
+                </TableView>
+
+                <ScrollPane fitToWidth="true" styleClass="scroll-content">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+
+                            <Label text="Nombre:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtNombre" styleClass="campo-texto"/>
+
+                            <Label text="Apellido:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtApellido" styleClass="campo-texto"/>
+
+                            <Label text="Username:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtUsername" styleClass="campo-texto"/>
+
+                            <Label text="Celular:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtCelular" styleClass="campo-texto"/>
+
+                            <Label text="Rol:" styleClass="etiqueta-campo"/>
+                            <ComboBox fx:id="cmbRol" maxWidth="Infinity"/>
+
+                            <Label text="Contraseña (solo al crear):" styleClass="etiqueta-campo"/>
+                            <PasswordField fx:id="pwdNueva" styleClass="campo-texto"/>
+
+                            <HBox spacing="10">
+                                <Button fx:id="btnGuardar" text="Guardar" styleClass="button-primary" onAction="#onGuardar"/>
+                                <Button fx:id="btnCambiarPassword" text="Cambiar Contraseña" onAction="#onCambiarPassword"/>
+                                <Button fx:id="btnDesactivar" text="Desactivar" styleClass="button-danger" onAction="#onDesactivar"/>
+                                <Button fx:id="btnActivar" text="Activar" styleClass="button-primary" onAction="#onActivar"/>
+                                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </items>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="lblEstado">
+            <BorderPane.margin><Insets top="10"/></BorderPane.margin>
+        </Label>
+    </bottom>
+
+</BorderPane>
