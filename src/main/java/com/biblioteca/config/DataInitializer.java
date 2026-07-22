@@ -2,9 +2,8 @@ package com.biblioteca.config;
 
 import javax.sql.DataSource;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.context.event.ContextRefreshedEvent;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
@@ -22,10 +21,9 @@ import com.biblioteca.util.PasswordHasher;
  *   admin        → admin123
  *   prestamista  → prestamista123
  */
+@Slf4j
 @Component
 public class DataInitializer {
-
-    private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
     private final JdbcTemplate jdbc;
 

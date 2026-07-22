@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Component;
 
 import com.biblioteca.exception.CredencialesInvalidasException;
+import lombok.RequiredArgsConstructor;
 import com.biblioteca.exception.UsuarioInactivoException;
 import com.biblioteca.model.Usuario;
 import com.biblioteca.service.AutenticacionService;
@@ -21,17 +22,12 @@ import com.biblioteca.view.PrincipalViewFactory;
  * lo que permite al controlador FXML manejar el resultado de forma funcional
  * con ifPresentOrElse.
  */
+@RequiredArgsConstructor
 @Component
 public class LoginController {
 
     private final AutenticacionService autenticacionService;
     private final PrincipalViewFactory viewFactory;
-
-    public LoginController(AutenticacionService autenticacionService,
-                           PrincipalViewFactory viewFactory) {
-        this.autenticacionService = autenticacionService;
-        this.viewFactory          = viewFactory;
-    }
 
     /**
      * Intenta autenticar y navegar a la vista del rol correspondiente.

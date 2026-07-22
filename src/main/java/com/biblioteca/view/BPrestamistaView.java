@@ -5,10 +5,10 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import com.biblioteca.session.SesionUsuario;
 
@@ -36,10 +36,10 @@ import javafx.stage.Stage;
  * SRP: construye y muestra el shell + sidebar del Prestamista.
  * OCP: agregar opción = agregar entrada en getMenuItems(), sin modificar más código.
  */
+@Slf4j
+@RequiredArgsConstructor
 @Component
 public class BPrestamistaView implements Initializable {
-
-    private static final Logger log = LoggerFactory.getLogger(BPrestamistaView.class);
 
     private final ApplicationContext ctx;
     private final NavigationManager  nav;
@@ -55,13 +55,7 @@ public class BPrestamistaView implements Initializable {
     private Button activeButton;
     private Stage  stage;
 
-    public BPrestamistaView(ApplicationContext ctx,
-                             NavigationManager nav,
-                             SesionUsuario sesion) {
-        this.ctx   = ctx;
-        this.nav   = nav;
-        this.sesion = sesion;
-    }
+    // Constructor generado por @RequiredArgsConstructor para los 3 campos final
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {

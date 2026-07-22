@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -17,16 +18,13 @@ import javafx.stage.Stage;
  * Permite que LoginFxController sea un bean Spring con inyección de dependencias,
  * en lugar de una clase instanciada manualmente por JavaFX.
  */
+@RequiredArgsConstructor
 @Component
 public class LoginView {
 
     private final ApplicationContext ctx;
 
     private Stage stage;
-
-    public LoginView(ApplicationContext ctx) {
-        this.ctx = ctx;
-    }
 
     /**
      * Muestra la ventana de login. Si ya existe y está oculta, la vuelve a mostrar.
