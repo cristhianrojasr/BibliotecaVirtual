@@ -8,7 +8,7 @@ package com.biblioteca.exception;
  * que el usuario existe — intencionalmente, para dar un mensaje útil al
  * operador que intenta acceder con una cuenta desactivada.
  */
-public class UsuarioInactivoException extends RuntimeException {
+public class UsuarioInactivoException extends BibliotecaException {
 
     public UsuarioInactivoException(String username) {
         super("El usuario '" + username + "' está desactivado. Contacte al administrador.");

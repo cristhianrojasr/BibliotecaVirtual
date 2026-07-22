@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.biblioteca.view.LibroFxController"
+            styleClass="content-area">
+
+    <top>
+        <VBox spacing="12">
+            <Label text="Gestión de Libros" styleClass="section-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtFiltroTitulo" promptText="Título" styleClass="campo-texto"/>
+                <TextField fx:id="txtFiltroAutor" promptText="Autor" styleClass="campo-texto"/>
+                <TextField fx:id="txtFiltroEditorial" promptText="Editorial" styleClass="campo-texto"/>
+                <TextField fx:id="txtFiltroArea" promptText="Área" styleClass="campo-texto"/>
+                <TextField fx:id="txtFiltroIsbn" promptText="ISBN" styleClass="campo-texto"/>
+                <Button fx:id="btnBuscar" text="Buscar" styleClass="button-primary" onAction="#onBuscar"/>
+                <Button fx:id="btnLimpiarFiltros" text="Limpiar filtros" onAction="#onLimpiarFiltros"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.6">
+            <items>
+                <TableView fx:id="tablaLibros" styleClass="table-view">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colTitulo" text="Título" prefWidth="220"/>
+                        <TableColumn fx:id="colAutor" text="Autor" prefWidth="150"/>
+                        <TableColumn fx:id="colEditorial" text="Editorial" prefWidth="150"/>
+                        <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="110"/>
+                        <TableColumn fx:id="colDisponible" text="Disponible" prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <ScrollPane fitToWidth="true" styleClass="scroll-content">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+
+                            <Label text="Título:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtTitulo" styleClass="campo-texto"/>
+
+                            <Label text="Subtítulo:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtSubtitulo" styleClass="campo-texto"/>
+
+                            <Label text="ISBN:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtIsbn" styleClass="campo-texto"/>
+
+                            <Label text="Área:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtArea" styleClass="campo-texto"/>
+
+                            <Label text="Autor:" styleClass="etiqueta-campo"/>
+                            <ComboBox fx:id="cmbAutor" maxWidth="Infinity"/>
+
+                            <Label text="Fecha de edición:" styleClass="etiqueta-campo"/>
+                            <DatePicker fx:id="dpFechaEdicion" maxWidth="Infinity"/>
+
+                            <Label text="Editorial:" styleClass="etiqueta-campo"/>
+                            <ComboBox fx:id="cmbEditorial" maxWidth="Infinity"/>
+
+                            <Label text="Edición:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtEdicion" styleClass="campo-texto"/>
+
+                            <Label text="Idioma:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtIdioma" styleClass="campo-texto"/>
+
+                            <Label text="Páginas:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtPaginas" styleClass="campo-texto"/>
+
+                            <CheckBox fx:id="chkDisponible" text="Disponible" selected="true"/>
+
+                            <HBox spacing="10">
+                                <Button fx:id="btnGuardar" text="Guardar" styleClass="button-primary" onAction="#onGuardar"/>
+                                <Button fx:id="btnEliminar" text="Eliminar" styleClass="button-danger" onAction="#onEliminar"/>
+                                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </items>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="lblEstado">
+            <BorderPane.margin><Insets top="10"/></BorderPane.margin>
+        </Label>
+    </bottom>
+
+</BorderPane>
