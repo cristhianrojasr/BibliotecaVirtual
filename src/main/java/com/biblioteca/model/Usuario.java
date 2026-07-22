@@ -10,6 +10,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 /**
  * Entidad JPA que representa una cuenta de acceso al sistema.
@@ -17,13 +22,18 @@ import jakarta.persistence.Table;
  * SRP: esta clase solo modela los datos de un usuario. La lógica de
  * autenticación vive en AutenticacionService; la de administración en UsuarioAdminService.
  *
- * Inmutabilidad parcial: id y fechaCreacion no tienen setter; se asignan
- * en la creación y el ORM los maneja (insertable=false, updatable=false).
+ * Inmutabilidad parcial: idUsuario y fechaCreacion tienen @Setter(NONE) —
+ * son asignados por el ORM y nunca deben modificarse desde código de aplicación.
  */
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)   // requerido por JPA
+@ToString(of = {"username", "tipoUsuario"})
 @Entity
 @Table(name = "usuario")
 public class Usuario {
 
+    @Setter(AccessLevel.NONE)   // el ORM lo asigna; la aplicación nunca lo escribe
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_usuario")
@@ -51,41 +61,12 @@ public class Usuario {
     @Column(name = "activo", nullable = false)
     private boolean activo = true;
 
-    // El valor lo pone el DB (DEFAULT NOW()). JPA no lo inserta ni actualiza.
+    @Setter(AccessLevel.NONE)   // DEFAULT NOW() en BD; JPA no inserta ni actualiza
     @Column(name = "fecha_creacion", nullable = false, insertable = false, updatable = false)
     private LocalDateTime fechaCreacion;
 
-    // ── Constructor protegido requerido por JPA ────────────────────────────
-
-    protected Usuario() {}
-
-    // ── Getters ────────────────────────────────────────────────────────────
-
-    public Integer getIdUsuario()       { return idUsuario; }
-    public String  getNombre()          { return nombre; }
-    public String  getApellido()        { return apellido; }
-    public String  getUsername()        { return username; }
-    public String  getPasswordHash()    { return passwordHash; }
-    public Rol     getTipoUsuario()     { return tipoUsuario; }
-    public String  getCelular()         { return celular; }
-    public boolean isActivo()           { return activo; }
-    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
-
-    /** Nombre completo para mostrar en UI (calculado, no almacenado). */
-    public String getNombreCompleto()   { return nombre + " " + apellido; }
-
-    // ── Setters (excluye idUsuario y fechaCreacion — inmutables) ──────────
-
-    public void setNombre(String nombre)           { this.nombre = nombre; }
-    public void setApellido(String apellido)       { this.apellido = apellido; }
-    public void setUsername(String username)       { this.username = username; }
-    public void setPasswordHash(String hash)       { this.passwordHash = hash; }
-    public void setTipoUsuario(Rol tipoUsuario)    { this.tipoUsuario = tipoUsuario; }
-    public void setCelular(String celular)          { this.celular = celular; }
-    public void setActivo(boolean activo)           { this.activo = activo; }
-
-    @Override
-    public String toString() {
-        return username + " [" + tipoUsuario + "]";
+    /** Nombre completo calculado para mostrar en UI — no está en la BD. */
+    public String getNombreCompleto() {
+        return nombre + " " + apellido;
     }
 }

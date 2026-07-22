@@ -8,10 +8,9 @@ import java.util.ResourceBundle;
 
 import javax.sql.DataSource;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
 
 import com.biblioteca.session.SesionUsuario;
 
@@ -29,10 +28,9 @@ import javafx.scene.control.Label;
  * Las estadísticas estarán en 0 hasta que se carguen datos en las fases posteriores
  * (Fases 4, 6, 7). La consulta usa try-catch para no fallar si alguna tabla no existe.
  */
+@Slf4j
 @Component
 public class PrincipalPanelFxController implements Initializable {
-
-    private static final Logger log = LoggerFactory.getLogger(PrincipalPanelFxController.class);
 
     @FXML private Label lblBienvenida;
     @FXML private Label lblFecha;

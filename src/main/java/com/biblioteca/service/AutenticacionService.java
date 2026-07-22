@@ -1,7 +1,5 @@
 package com.biblioteca.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,6 +9,8 @@ import com.biblioteca.model.Usuario;
 import com.biblioteca.repository.UsuarioRepository;
 import com.biblioteca.session.SesionUsuario;
 import com.biblioteca.util.PasswordHasher;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Servicio de autenticación.
@@ -24,20 +24,13 @@ import com.biblioteca.util.PasswordHasher;
  * Seguridad OWASP A07: el mensaje de error es genérico para no revelar
  * si el usuario existe en el sistema (previene user-enumeration attacks).
  */
+@Slf4j
+@RequiredArgsConstructor
 @Service
 public class AutenticacionService {
 
-    private static final Logger log = LoggerFactory.getLogger(AutenticacionService.class);
-
     private final UsuarioRepository usuarioRepository;
     private final SesionUsuario     sesionUsuario;
-
-    // Constructor injection — facilita tests sin Spring context (Fase 12)
-    public AutenticacionService(UsuarioRepository usuarioRepository,
-                                SesionUsuario sesionUsuario) {
-        this.usuarioRepository = usuarioRepository;
-        this.sesionUsuario     = sesionUsuario;
-    }
 
     /**
      * Autentica al usuario con username y contraseña en texto plano.

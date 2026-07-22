@@ -5,10 +5,10 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import com.biblioteca.session.SesionUsuario;
 
@@ -38,10 +38,10 @@ import javafx.stage.Stage;
  * OCP: agregar una opción al sidebar = agregar una entrada en getMenuItems(). Sin modificar más código.
  * DIP: depende de NavigationManager y SesionUsuario (abstracciones Spring), no de implementaciones.
  */
+@Slf4j
+@RequiredArgsConstructor
 @Component
 public class BAdministradorView implements Initializable {
-
-    private static final Logger log = LoggerFactory.getLogger(BAdministradorView.class);
 
     // ── Dependencias Spring ────────────────────────────────────────────────
     private final ApplicationContext ctx;
@@ -59,13 +59,7 @@ public class BAdministradorView implements Initializable {
     private Button activeButton;
     private Stage  stage;
 
-    public BAdministradorView(ApplicationContext ctx,
-                               NavigationManager nav,
-                               SesionUsuario sesion) {
-        this.ctx   = ctx;
-        this.nav   = nav;
-        this.sesion = sesion;
-    }
+    // Constructor generado por @RequiredArgsConstructor para los 3 campos final
 
     // ── Initializable ──────────────────────────────────────────────────────
 

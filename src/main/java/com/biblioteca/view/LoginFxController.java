@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 import org.springframework.stereotype.Component;
 
 import com.biblioteca.controller.LoginController;
+import lombok.RequiredArgsConstructor;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -26,19 +27,16 @@ import javafx.scene.control.TextField;
  * SRP: solo conecta los controles FXML con LoginController.
  * No tiene lógica de autenticación — esa vive en AutenticacionService.
  */
+@RequiredArgsConstructor
 @Component
 public class LoginFxController implements Initializable {
+
+    private final LoginController loginController;
 
     @FXML private TextField     txtUsername;
     @FXML private PasswordField txtPassword;
     @FXML private Label         lblError;
     @FXML private Button        btnLogin;
-
-    private final LoginController loginController;
-
-    public LoginFxController(LoginController loginController) {
-        this.loginController = loginController;
-    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
